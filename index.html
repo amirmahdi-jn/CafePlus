@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>کافه پلاس | دنیای جمله‌ها</title>
+<title>کافه پلاس</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@latest"></script>
 <style>
@@ -17,7 +17,6 @@
 @media(max-width:720px){.layout{grid-template-columns:1fr;padding:11px}.sidebar{display:none}.mobilebar{display:flex;align-items:center;justify-content:space-around;position:fixed;bottom:0;left:0;right:0;background:#191426f2;backdrop-filter:blur(18px);border-top:1px solid var(--border);padding:9px 18px calc(9px + env(safe-area-inset-bottom));z-index:9;direction:rtl}.mobilebar button{width:58px;height:58px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-size:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.mobilebar button.active{background:linear-gradient(145deg,#a78bfa,#7c3aed);border-color:#c4b5fd;color:#fff;box-shadow:0 5px 18px #7c3aed55}.mobilebar button.active svg,.mobilebar button.active span{color:#fff!important}.mobilebar button:not(.active) svg,.mobilebar button:not(.active) span{color:var(--muted)!important}.mobilebar svg{width:21px;height:21px}.mobilebar span{font-size:9px}.hero{padding:20px}.hero h2{font-size:21px}.header{padding:10px 13px;gap:8px}.brand{font-size:18px}.hbtn{width:39px;height:39px;border-radius:50%}.layout{padding-bottom:100px}.home-tabs{position:sticky;top:78px;z-index:5;box-shadow:0 5px 18px #0002}}
 
 
-/* رنگ‌های ثابت و معنایی آیکون‌ها؛ یک آیکون در همه صفحه‌ها یک رنگ می‌ماند. */
 svg.lucide-lightbulb{color:#facc15!important}
 svg.lucide-sun,svg.lucide-sunrise,svg.lucide-sun-medium{color:#fbbf24!important}
 svg.lucide-heart,svg.lucide-heart-pulse{color:#fb7185!important}
@@ -113,7 +112,7 @@ go(p){page=p;query='';render();window.scrollTo({top:0,behavior:'smooth'})},
 homeFeed(tab){homeTab=tab==='cafe'?'followed':tab;page='home';render();window.scrollTo({top:0,behavior:'smooth'})},
  feature(id){let p=posts.find(p=>p.id===id);if(p){p.featured=!p.featured;persistPosts();render();this.toast(p.featured?'پست به برگزیده‌ها اضافه شد':'پست از برگزیده‌ها برداشته شد')}},
 countChars(el){let c=$('#post-count');if(c)c.textContent=String(el.value.length).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d])+'/۳۰۰'},
-add(){let el=$('#postinput'),t=el&&el.value.trim();if(!t)return this.toast('اول جمله‌ات رو بنویس');if(t.length>300)return this.toast('حداکثر ۳۰۰ کاراکتر مجاز است');posts.push({id:Date.now(),user:'کاربر کافه',handle:'@cafe_user',avatar:'ک',tone:'',time:'همین الان',text:t,likes:0,liked:false,saved:false,followed:true,isOwn:true,comments:[]});persistPosts();page='home';homeTab='followed';render();this.toast('جمله‌ات منتشر شد ✨')},
+add(){let el=$('#postinput'),t=el&&el.value.trim();if(!t)return this.toast('اول جمله‌ات رو بنویس');if(t.length>300)return this.toast('حداکثر ۳۰۰ کاراکتر مجاز است');posts.push({id:Date.now(),user:'کاربر کافه',handle:'@cafe_user',avatar:'ک',tone:'',time:'همین الان',text:t,likes:0,liked:false,saved:false,followed:true,isOwn:true,comments:[]});persistPosts();page='home';homeTab='followed';render();this.toast('جمله‌ات منتشر شد')},
 promptText(topic){page='compose';render();let el=$('#postinput');if(el)el.placeholder='از '+topic+' بنویس...'},
 like(id){let p=posts.find(p=>p.id===id);if(p&&!p.liked){p.liked=true;p.likes+=1;persistPosts();render()}},
 save(id){let p=posts.find(p=>p.id===id);if(p){p.saved=!p.saved;persistPosts();render();this.toast(p.saved?'به ذخیره‌شده‌ها اضافه شد':'از ذخیره‌شده‌ها حذف شد')}},
