@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کافه پلاس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{--bg:#f7f7f6;--surface:#fff;--ink:#171717;--muted:#858585;--line:#eaeaea;--soft:#f3f3f2;--coffee:#795033;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,sans-serif;font-size:14px}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1440px;margin:auto;padding:0 28px}
+.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:-.6px}
+.brand-icon{width:42px;height:42px;display:grid;place-items:center;background:#f2eee9;border-radius:14px;color:var(--coffee)}
+.brand-icon svg{width:23px;height:23px;stroke-width:2.2}
+.top-actions{display:flex;align-items:center;gap:9px}.icon-btn{width:40px;height:40px;background:var(--surface);border:1px solid var(--line);border-radius:13px;display:grid;place-items:center;color:#444;position:relative}.icon-btn svg{width:18px;height:18px}.user-btn{display:flex;align-items:center;gap:9px;padding:5px 12px 5px 6px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:12px;font-weight:600}.avatar{width:32px;height:32px;border-radius:11px;background:#e8e8e8;display:grid;place-items:center;font-weight:700;color:#555}
+.grid{display:grid;grid-template-columns:235px minmax(0,720px) 260px;gap:24px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.sidebar{padding:13px;position:sticky;top:18px}
+.nav-title{font-size:10px;color:#aaa;padding:13px 12px 7px;font-weight:700}
+.nav-item{width:100%;display:flex;align-items:center;gap:12px;text-align:right;padding:12px;border:0;border-radius:12px;background:transparent;color:#555;font-size:12px;transition:.18s}
+.nav-item svg{width:18px;height:18px;stroke-width:1.8}.nav-item:hover,.nav-item.active{background:#f1f1f0;color:#111}.nav-item.active{font-weight:800}
+.sidebar-foot{border-top:1px solid var(--line);margin-top:16px;padding:16px 10px 5px;color:#888;font-size:10px;line-height:2}
+main{min-width:0;padding-bottom:60px}
+.page-heading{display:flex;align-items:center;justify-content:space-between;margin:3px 1px 18px}.page-heading h1{font-size:20px;margin:0;font-weight:800}.page-heading p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.date-label{color:#999;font-size:10px}
+.composer{padding:17px;margin-bottom:18px}
+.composer-top{display:flex;align-items:flex-start;gap:11px}.composer .avatar{width:40px;height:40px;flex:none}
+textarea{width:100%;resize:vertical;min-height:54px;border:0;outline:0;background:transparent;color:var(--ink);padding:8px 0;font-size:12px}
+.composer-actions{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+.attach{display:flex;gap:6px}.quiet-btn{border:0;background:transparent;color:#666;display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:9px;font-size:10px}.quiet-btn:hover{background:var(--soft)}.quiet-btn svg{width:16px;height:16px}
+.primary{border:0;border-radius:10px;background:#171717;color:#fff;padding:9px 17px;font-size:11px;font-weight:700}.primary:hover{background:#333}
+.tabs{display:flex;gap:7px;margin:0 0 14px}.tab{border:1px solid transparent;border-radius:10px;background:transparent;color:#888;padding:8px 13px;font-size:11px}.tab.active{background:#171717;color:white}
+.empty{padding:52px 20px;text-align:center;border:1px dashed #dcdcdc;border-radius:18px;background:#fff}
+.empty-icon{width:54px;height:54px;margin:0 auto 13px;border-radius:17px;background:#f1f1f0;display:grid;place-items:center;color:#555}.empty-icon svg{width:23px;height:23px}.empty h3{margin:0 0 7px;font-size:14px}.empty p{margin:0;color:#999;font-size:11px}
+.post{padding:17px;margin-bottom:13px}.post-head{display:flex;align-items:center;gap:10px}.post-avatar{width:39px;height:39px;border-radius:13px;background:#e9e9e9;display:grid;place-items:center;color:#555;font-weight:700}.post-meta{flex:1}.post-meta b{font-size:12px}.post-meta small{display:block;color:#999;font-size:10px;margin-top:2px}.more{border:0;background:transparent;color:#999}
+.post-text{font-size:13px;line-height:2;margin:14px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-actions{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:11px}.post-action{display:flex;align-items:center;gap:6px;background:transparent;border:0;color:#777;font-size:10px}.post-action svg{width:17px;height:17px}.post-action.liked{color:#111;font-weight:700}
+.comments{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.comment{font-size:11px;margin:7px 0;color:#555}.comment b{color:#222;margin-left:5px}.comment-form{display:flex;gap:7px;margin-top:10px}.comment-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:10px;outline:0}
+.rightcol{display:grid;gap:14px}.side-card{padding:17px}.side-card h3{font-size:12px;margin:0 0 14px}.mini-stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px;color:#777}.mini-stat:last-child{border:0}.mini-stat b{color:#222}
+.quick-link{display:flex;align-items:center;gap:10px;padding:9px 0;color:#555;font-size:11px}.quick-link svg{width:17px;height:17px}
+.overlay{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.overlay.show{display:flex}.modal{width:min(410px,100%);background:#fff;border-radius:20px;padding:22px;box-shadow:0 20px 70px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal h2{font-size:16px;margin:0}.close{background:transparent;border:0;color:#777}.field{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;margin:6px 0 12px;outline:0;font-size:12px}.field:focus{border-color:#999}.modal-note{color:#999;font-size:10px;line-height:1.8;margin:0 0 10px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#171717;color:#fff;padding:11px 18px;border-radius:11px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-nav{display:none}
+@media(max-width:1100px){.grid{grid-template-columns:210px minmax(0,1fr)}.rightcol{display:none}}
+@media(max-width:700px){.app{padding:0 13px}.topbar{height:68px;margin-bottom:18px}.brand{font-size:18px}.brand-icon{width:38px;height:38px}.user-btn span{display:none}.grid{display:block}.sidebar{display:none}.page-heading h1{font-size:18px}.mobile-nav{position:fixed;display:flex;bottom:0;right:0;left:0;z-index:5;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom))}.mobile-nav button{background:transparent;color:#777;display:grid;gap:3px;justify-items:center;font-size:9px}.mobile-nav svg{width:19px;height:19px}.rightcol{display:none}.composer{padding:13px}.post{padding:14px}.date-label{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brand-icon"><i data-lucide="coffee"></i></div><span>کافه پلاس</span></div>
+  <div class="top-actions">
+    <button class="icon-btn" aria-label="جستجو" onclick="openSearch()"><i data-lucide="search"></i></button>
+    <button class="icon-btn" aria-label="اعلان‌ها" onclick="notify('فعلاً اعلان تازه‌ای ندارید')"><i data-lucide="bell"></i></button>
+    <button class="user-btn" onclick="openLogin()"><div class="avatar" id="topAvatar">م</div><span id="topUser">ورود / ثبت‌نام</span></button>
+  </div>
+</header>
+<div class="grid">
+<aside class="panel sidebar">
+  <div class="nav-title">منوی اصلی</div>
+  <button class="nav-item active" data-page="home"><i data-lucide="house"></i> خانه</button>
+  <button class="nav-item" data-page="explore"><i data-lucide="compass"></i> جستجو و کشف</button>
+  <button class="nav-item" data-page="saved"><i data-lucide="bookmark"></i> ذخیره‌شده‌ها</button>
+  <button class="nav-item" data-page="profile"><i data-lucide="user-round"></i> پروفایل من</button>
+  <div class="nav-title">حساب کاربری</div>
+  <button class="nav-item" onclick="openLogin()"><i data-lucide="log-in"></i> ورود / ثبت‌نام</button>
+  <button class="nav-item" onclick="notify('تنظیمات در نسخه بعدی فعال می‌شود')"><i data-lucide="settings-2"></i> تنظیمات</button>
+  <div class="sidebar-foot">کافه پلاس<br>جایی برای خواندن، نوشتن و به‌اشتراک‌گذاشتن.</div>
+</aside>
+<main>
+  <div class="page-heading"><div><h1 id="pageTitle">خانه</h1><p id="pageSub">اینجا می‌تونی نوشته‌هات رو با دیگران به اشتراک بذاری.</p></div><span class="date-label">کافه پلاس</span></div>
+  <section class="panel composer" id="composer">
+    <div class="composer-top"><div class="avatar" id="composeAvatar">م</div><textarea id="postText" placeholder="چیزی برای نوشتن داری؟ از همین‌جا شروع کن..."></textarea></div>
+    <div class="composer-actions"><div class="attach"><button class="quiet-btn" onclick="notify('افزودن تصویر در نسخه بعدی فعال می‌شود')"><i data-lucide="image"></i> تصویر</button><button class="quiet-btn" onclick="insertHash()"><i data-lucide="hash"></i> هشتگ</button></div><button class="primary" onclick="publishPost()">انتشار نوشته</button></div>
+  </section>
+  <div class="tabs" id="tabs"><button class="tab active" data-filter="all">همه نوشته‌ها</button><button class="tab" data-filter="liked">پسندیده‌شده‌ها</button></div>
+  <div id="feed"><div class="empty"><div class="empty-icon"><i data-lucide="notebook-pen"></i></div><h3>هنوز نوشته‌ای وجود ندارد</h3><p>اولین نوشته را تو منتشر کن و شروع‌کننده گفت‌وگو باش.</p></div></div>
+</main>
+<aside class="rightcol">
+  <section class="panel side-card"><h3>نمای کلی حساب</h3><div class="mini-stat"><span>نوشته‌های من</span><b id="myPosts">۰</b></div><div class="mini-stat"><span>پسندیده‌ها</span><b id="myLikes">۰</b></div><div class="mini-stat"><span>دنبال‌کننده‌ها</span><b>۰</b></div></section>
+  <section class="panel side-card"><h3>دسترسی سریع</h3><div class="quick-link"><i data-lucide="pen-line"></i> نوشتن یک پست تازه</div><div class="quick-link"><i data-lucide="message-circle"></i> گفت‌وگو در بخش نظرات</div><div class="quick-link"><i data-lucide="bookmark"></i> نگهداری نوشته‌های مهم</div></section>
+</aside>
+</div>
+</div>
+<nav class="mobile-nav">
+<button onclick="switchPage('home')"><i data-lucide="house"></i>خانه</button><button onclick="switchPage('explore')"><i data-lucide="compass"></i>کشف</button><button onclick="document.getElementById('postText').focus()"><i data-lucide="plus-circle"></i>نوشتن</button><button onclick="switchPage('saved')"><i data-lucide="bookmark"></i>ذخیره‌ها</button><button onclick="switchPage('profile')"><i data-lucide="user-round"></i>پروفایل</button>
+</nav>
+<div class="overlay" id="loginModal"><div class="modal"><div class="modal-head"><h2>ورود به کافه پلاس</h2><button class="close" onclick="closeLogin()"><i data-lucide="x"></i></button></div><p class="modal-note">برای این پیش‌نمایش، ورود آزمایشی است و اطلاعات فقط در همین مرورگر نگهداری می‌شود.</p><input class="field" id="nameField" placeholder="نام نمایشی شما"><button class="primary" style="width:100%" onclick="login()">ادامه</button></div></div>
+<div class="overlay" id="searchModal"><div class="modal"><div class="modal-head"><h2>جستجو در نوشته‌ها</h2><button class="close" onclick="closeSearch()"><i data-lucide="x"></i></button></div><input class="field" id="searchField" placeholder="عبارت موردنظر را بنویس..." oninput="searchPosts()"><div id="searchResults" class="modal-note">برای جستجو شروع به نوشتن کن.</div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let user=localStorage.getItem('cp_user')||'', posts=JSON.parse(localStorage.getItem('cp_posts')||'[]'), filter='all', page='home';
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
+function icons(){if(window.lucide)lucide.createIcons()}
+function persist(){localStorage.setItem('cp_posts',JSON.stringify(posts));render()}
+function notify(t){let x=$('#toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2300)}
+function openLogin(){$('#loginModal').classList.add('show');icons()}
+function closeLogin(){$('#loginModal').classList.remove('show')}
+function login(){let n=$('#nameField').value.trim();if(!n){notify('لطفاً نام نمایشی را وارد کن');return}user=n;localStorage.setItem('cp_user',user);$('#topUser').textContent=user;$('#topAvatar').textContent=user[0];$('#composeAvatar').textContent=user[0];closeLogin();notify('ورود آزمایشی انجام شد')}
+function publishPost(){if(!user){openLogin();notify('برای انتشار ابتدا وارد شو');return}let t=$('#postText').value.trim();if(!t){notify('متن نوشته خالی است');return}posts.unshift({id:Date.now(),user,text:t,date:new Date().toLocaleDateString('fa-IR'),likes:[],comments:[],saved:false});$('#postText').value='';persist();notify('نوشته منتشر شد')}
+function toggleLike(id){if(!user){openLogin();return}let p=posts.find(x=>x.id===id);p.likes=p.likes||[];p.likes=p.likes.includes(user)?p.likes.filter(x=>x!==user):[...p.likes,user];persist()}
+function addComment(id){if(!user){openLogin();return}let inp=document.querySelector('#comment-'+id),v=inp.value.trim();if(!v)return;let p=posts.find(x=>x.id===id);p.comments=p.comments||[];p.comments.push({user,text:v});persist()}
+function toggleSave(id){let p=posts.find(x=>x.id===id);p.saved=!p.saved;persist();notify(p.saved?'به ذخیره‌شده‌ها اضافه شد':'از ذخیره‌شده‌ها حذف شد')}
+function render(){let list=posts.filter(p=>page==='saved'?p.saved:page==='profile'?p.user===user:true);if(filter==='liked')list=list.filter(p=>(p.likes||[]).includes(user));$('#myPosts').textContent=fa(posts.filter(p=>p.user===user).length);$('#myLikes').textContent=fa(posts.filter(p=>(p.likes||[]).includes(user)).length);
+if(!list.length){let msg=page==='saved'?'هنوز نوشته‌ای ذخیره نکرده‌ای':page==='profile'?'هنوز نوشته‌ای در پروفایلت منتشر نکرده‌ای':'هنوز نوشته‌ای وجود ندارد';$('#feed').innerHTML=`<div class="empty"><div class="empty-icon"><i data-lucide="${page==='saved'?'bookmark':page==='profile'?'user-round':'notebook-pen'}"></i></div><h3>${msg}</h3><p>${page==='home'?'اولین نوشته را تو منتشر کن و شروع‌کننده گفت‌وگو باش.':'با فعالیت در کافه پلاس این بخش تکمیل می‌شود.'}</p></div>`;icons();return}
+$('#feed').innerHTML=list.map(p=>`<article class="panel post"><div class="post-head"><div class="post-avatar">${escapeHtml((p.user||'؟')[0])}</div><div class="post-meta"><b>${escapeHtml(p.user)}</b><small>${p.date||''}</small></div><button class="more" onclick="toggleSave(${p.id})" aria-label="ذخیره"><i data-lucide="${p.saved?'bookmark-check':'bookmark'}"></i></button></div><div class="post-text">${escapeHtml(p.text)}</div><div class="post-actions"><button class="post-action ${(p.likes||[]).includes(user)?'liked':''}" onclick="toggleLike(${p.id})"><i data-lucide="heart"></i>${fa((p.likes||[]).length)} پسند</button><button class="post-action" onclick="document.getElementById('comment-'+${p.id}).focus()"><i data-lucide="message-circle"></i>${fa((p.comments||[]).length)} دیدگاه</button><button class="post-action" onclick="toggleSave(${p.id})"><i data-lucide="bookmark"></i>ذخیره</button></div><div class="comments">${(p.comments||[]).map(c=>`<div class="comment"><b>${escapeHtml(c.user)}</b>${escapeHtml(c.text)}</div>`).join('')}<div class="comment-form"><input id="comment-${p.id}" placeholder="دیدگاهت را بنویس..." onkeydown="if(event.key==='Enter')addComment(${p.id})"><button class="quiet-btn" onclick="addComment(${p.id})"><i data-lucide="send"></i>ارسال</button></div></div></article>`).join('');icons()}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function switchPage(p){page=p;filter='all';$('#pageTitle').textContent={home:'خانه',explore:'جستجو و کشف',saved:'ذخیره‌شده‌ها',profile:'پروفایل من'}[p];$('#pageSub').textContent={home:'اینجا می‌تونی نوشته‌هات رو با دیگران به اشتراک بذاری.',explore:'نوشته‌های منتشرشده در کافه پلاس.',saved:'نوشته‌هایی که برای بعد نگه داشته‌ای.',profile:'نوشته‌های منتشرشده توسط تو.'}[p];$('#composer').style.display=p==='home'?'block':'none';$('#tabs').style.display=p==='home'?'flex':'none';$$('.nav-item[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+$$('.nav-item[data-page]').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+$$('.tab').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;$$('.tab').forEach(x=>x.classList.toggle('active',x===b));render()}));
+function insertHash(){let t=$('#postText');t.value+=' #';t.focus()}
+function openSearch(){$('#searchModal').classList.add('show');$('#searchField').focus();icons()}
+function closeSearch(){$('#searchModal').classList.remove('show')}
+function searchPosts(){let q=$('#searchField').value.trim().toLowerCase();let hits=posts.filter(p=>p.text.toLowerCase().includes(q)||p.user.toLowerCase().includes(q));$('#searchResults').innerHTML=!q?'برای جستجو شروع به نوشتن کن.':hits.length?hits.map(p=>`<div style="padding:8px 0;border-bottom:1px solid #eee"><b>${escapeHtml(p.user)}</b><br>${escapeHtml(p.text.slice(0,100))}</div>`).join(''):'نتیجه‌ای پیدا نشد.'}
+if(user){$('#topUser').textContent=user;$('#topAvatar').textContent=user[0];$('#composeAvatar').textContent=user[0]}
+render();icons();
+</script>
+</body></html>
