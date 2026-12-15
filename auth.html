@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d1c">
+<title>ورود و ثبت‌نام | کافه پلاس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#100d1c;--surface:#191426;--surface2:#241c35;--border:#342847;--text:#f7f1ff;--muted:#a89bbd;--purple:#a78bfa;--blue:#38bdf8;--red:#f87171;--green:#4ade80}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#381b5d55,transparent 38%),radial-gradient(ellipse at 0% 100%,#164e6333,transparent 35%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;display:grid;place-items:center;padding:24px}button,input{font:inherit}.auth-shell{width:min(100%,460px)}.auth-card{background:#191426ed;border:1px solid var(--border);border-radius:26px;padding:27px;box-shadow:0 25px 90px #0007;backdrop-filter:blur(18px)}.auth-brand{display:flex;align-items:center;gap:13px;margin-bottom:25px}.brand-icon{width:53px;height:53px;border-radius:18px;background:#fff;display:grid;place-items:center;color:#795548;box-shadow:0 8px 25px #0002}.brand-icon svg{width:27px;height:27px}.auth-brand h1{font-size:20px;margin:0;font-weight:900}.auth-brand p{font-size:11px;color:var(--muted);margin:4px 0 0}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:var(--surface2);border:1px solid var(--border);border-radius:14px;margin-bottom:24px}.auth-tab{border:0;border-radius:10px;padding:10px;background:transparent;color:var(--muted);font-size:12px;font-weight:800}.auth-tab.active{background:linear-gradient(120deg,#a78bfa,#7c3aed);color:#fff;box-shadow:0 4px 15px #7c3aed44}.form-heading{margin-bottom:20px}.form-heading h2{font-size:17px;margin:0 0 5px}.form-heading p{font-size:11px;color:var(--muted);margin:0}.field{display:block;margin:0 0 17px}.field>span{display:block;font-size:11px;font-weight:700;margin-bottom:8px}.field-control{position:relative}.field input{width:100%;height:47px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);padding:0 13px 0 44px;outline:none;font-size:12px;text-align:left;transition:border-color .18s}.field input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a78bfa18}.field input[dir=ltr]{direction:ltr}.field-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}.password-field input{padding-left:44px;padding-right:44px}.password-field .field-icon{left:13px}.password-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:29px;height:29px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;padding:0;cursor:pointer}.password-toggle svg{width:17px;height:17px}.field-status{display:none}.field-status.visible{display:inline-flex}.field-status{min-height:20px;display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#000;background:#f1f1f3;border-radius:7px;padding:3px 7px;margin-top:6px}.field-status svg{width:14px;height:14px;color:var(--red);stroke-width:2.5}.field-status.valid svg{color:var(--green)}.field-status.valid{color:#000}.field-status.invalid{color:#000}.submit-btn{width:100%;height:48px;border:0;border-radius:13px;background:linear-gradient(120deg,#a78bfa,#7c3aed);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:5px;box-shadow:0 7px 22px #7c3aed35}.submit-btn svg{width:17px;height:17px}.submit-btn:active{transform:translateY(1px)}.auth-message{min-height:21px;text-align:center;font-size:11px;line-height:1.8;margin-top:13px;color:var(--red)}.auth-message.success{color:var(--green)}.auth-footer{text-align:center;color:#82758f;font-size:10px;margin-top:17px}@media(max-width:480px){body{padding:15px}.auth-card{padding:21px 17px;border-radius:22px}.auth-brand{margin-bottom:21px}}
+
+</style>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<main class="auth-shell">
+<section class="auth-card">
+<div class="auth-brand"><div class="brand-icon"><i data-lucide="coffee"></i></div><div><h1>کافه پلاس</h1><p>به جمع کافه پلاس خوش آمدید.</p></div></div>
+<div class="auth-tabs" role="tablist"><button type="button" class="auth-tab active" data-mode="register">ثبت‌نام</button><button type="button" class="auth-tab" data-mode="login">ورود</button></div>
+<form id="register-form" class="auth-form" novalidate>
+<label class="field"><span>نام کاربری</span><div class="field-control"><input id="register-username" name="username" type="text" autocomplete="username" placeholder="AmirMahdi" dir="ltr" spellcheck="false"><i class="field-icon" data-lucide="user-round"></i></div><small class="field-status" data-status="register-username"><i data-lucide="circle-x"></i><span>این فیلد مجاز نیست.</span></small></label>
+<label class="field"><span>شماره موبایل</span><div class="field-control"><input id="register-mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0911***3585" dir="ltr"><i class="field-icon" data-lucide="smartphone"></i></div><small class="field-status" data-status="register-mobile"><i data-lucide="circle-x"></i><span>این فیلد مجاز نیست.</span></small></label>
+<label class="field password-field"><span>رمز عبور</span><div class="field-control"><input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Cafe.2027" dir="ltr"><i class="field-icon" data-lucide="lock-keyhole"></i><button class="password-toggle" type="button" data-target="register-password" aria-label="نمایش رمز عبور"><i data-lucide="eye"></i></button></div><small class="field-status" data-status="register-password"><i data-lucide="circle-x"></i><span>این فیلد مجاز نیست.</span></small></label>
+<button class="submit-btn" type="submit">ثبت‌نام <i data-lucide="move-left"></i></button>
+</form>
+<form id="login-form" class="auth-form" novalidate hidden>
+<label class="field"><span>نام کاربری</span><div class="field-control"><input id="login-username" name="username" type="text" autocomplete="username" placeholder="Username" dir="ltr" spellcheck="false"><i class="field-icon" data-lucide="user-round"></i></div><small class="field-status" data-status="login-username"><i data-lucide="circle-x"></i><span>این فیلد مجاز نیست.</span></small></label>
+<label class="field password-field"><span>رمز عبور</span><div class="field-control"><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Cafe.2027" dir="ltr"><i class="field-icon" data-lucide="lock-keyhole"></i><button class="password-toggle" type="button" data-target="login-password" aria-label="نمایش رمز عبور"><i data-lucide="eye"></i></button></div><small class="field-status" data-status="login-password"><i data-lucide="circle-x"></i><span>این فیلد مجاز نیست.</span></small></label>
+<button class="submit-btn" type="submit">ورود <i data-lucide="move-left"></i></button>
+</form>
+<div id="auth-message" class="auth-message" role="status" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const $=selector=>document.querySelector(selector);
+const usernamePattern=/^[A-Za-z][A-Za-z0-9_.]*$/;
+const passwordPattern=/^[A-Za-z0-9_.]+$/;
+const mobilePattern=/^[0-9]{7,15}$/;
+const readUsers=()=>{try{const users=JSON.parse(localStorage.getItem('cafePlusLocalUsers')||'[]');return Array.isArray(users)?users:[]}catch(e){return []}};
+const hashPassword=async password=>{const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(password));return Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('')};
+const setStatus=(id,valid,hasValue=true)=>{const status=document.querySelector(`[data-status="${id}"]`);if(!status)return;if(!hasValue){status.classList.remove('visible');return}status.classList.add('visible');status.classList.toggle('valid',valid);status.classList.toggle('invalid',!valid);status.innerHTML=valid?'<i data-lucide="circle-check"></i><span>این فیلد مجاز است.</span>':'<i data-lucide="circle-x"></i><span>این فیلد مجاز نیست.</span>';if(window.lucide)lucide.createIcons()};
+const validators={
+'register-username':value=>usernamePattern.test(value)&&!readUsers().some(user=>user.username.toLowerCase()===value.toLowerCase()),
+'register-mobile':value=>mobilePattern.test(value)&&!readUsers().some(user=>user.mobile===value),
+'register-password':value=>passwordPattern.test(value),
+'login-username':value=>usernamePattern.test(value),
+'login-password':value=>passwordPattern.test(value)
+};
+Object.keys(validators).forEach(id=>{const input=$('#'+id);const update=()=>{const value=input.value.trim();setStatus(id,validators[id](value),value.length>0)};input.addEventListener('input',update);input.addEventListener('blur',update)});
+const showMessage=(message,success=false)=>{const el=$('#auth-message');el.textContent=message;el.classList.toggle('success',success)};
+const switchMode=mode=>{const register=mode==='register';$('#register-form').hidden=!register;$('#login-form').hidden=register;document.querySelectorAll('.auth-tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.mode===mode));showMessage('')};
+document.querySelectorAll('.auth-tab').forEach(tab=>tab.addEventListener('click',()=>switchMode(tab.dataset.mode)));
+document.querySelectorAll('.password-toggle').forEach(button=>button.addEventListener('click',()=>{const input=$('#'+button.dataset.target),show=input.type==='password';input.type=show?'text':'password';button.innerHTML=show?'<i data-lucide="eye-off"></i>':'<i data-lucide="eye"></i>';button.setAttribute('aria-label',show?'مخفی کردن رمز عبور':'نمایش رمز عبور');if(window.lucide)lucide.createIcons()}));
+$('#register-form').addEventListener('submit',async event=>{event.preventDefault();const username=$('#register-username').value.trim(),mobile=$('#register-mobile').value.trim(),password=$('#register-password').value;const valid=validators['register-username'](username)&&validators['register-mobile'](mobile)&&validators['register-password'](password);Object.keys(validators).filter(id=>id.startsWith('register-')).forEach(id=>{const value=$('#'+id).value.trim();setStatus(id,validators[id](value),value.length>0)});if(!valid){showMessage('لطفاً فیلدها را با شرایط مجاز تکمیل کن.');return}const users=readUsers();try{const passwordHash=await hashPassword(password);users.push({username,mobile,passwordHash});localStorage.setItem('cafePlusLocalUsers',JSON.stringify(users));}catch(e){showMessage('مرورگر امکان ساخت حساب آزمایشی را فراهم نکرد.');return}localStorage.setItem('cafePlusAuthUser',username);showMessage('ثبت نام با موفقیت انجام شد.',true);setTimeout(()=>location.replace('index.html'),1400)});
+$('#login-form').addEventListener('submit',async event=>{event.preventDefault();const username=$('#login-username').value.trim(),password=$('#login-password').value;const usernameValid=usernamePattern.test(username),passwordValid=passwordPattern.test(password);setStatus('login-username',usernameValid);setStatus('login-password',passwordValid);if(!usernameValid||!passwordValid){showMessage('لطفاً اطلاعات ورود را بررسی کن.');return}let passwordHash;try{passwordHash=await hashPassword(password)}catch(e){showMessage('امکان بررسی رمز عبور در این مرورگر وجود ندارد.');return}const user=readUsers().find(item=>item.username.toLowerCase()===username.toLowerCase()&&item.passwordHash===passwordHash);if(!user){showMessage('نام کاربری یا رمز عبور اشتباه است.');return}localStorage.setItem('cafePlusAuthUser',user.username);showMessage('ورود با موفقیت انجام شد.',true);setTimeout(()=>location.replace('index.html'),1400)});
+if(window.lucide)lucide.createIcons();
+
+</script>
+</body>
+</html>
