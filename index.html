@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کافه پلاس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="app.css">
+
+</head>
+<body><div class="app">
+<header class="header"><div class="brandicon"><i data-lucide="coffee"></i></div><div class="brand">کافه پلاس</div><div class="headspace"></div><button class="hbtn" onclick="App.go('search')" title="جستجو"><i data-lucide="search"></i></button><button class="hbtn notification-bell" onclick="App.go('notifications')" title="اعلان‌ها"><i data-lucide="bell"></i><span id="notification-badge" class="notification-badge" hidden></span></button><button class="hbtn" onclick="App.go('profile')" title="پروفایل"><i data-lucide="user-round"></i></button></header>
+<div class="layout"><aside class="sidebar"><div class="sidehead">منوی کافه</div>
+<button class="nav active" data-page="home" onclick="App.go('home')"><i data-lucide="house" style="color:#a78bfa"></i> خانه</button>
+<button class="nav" data-page="compose" onclick="App.go('compose')"><i data-lucide="square-pen" style="color:#f472b6"></i> نوشتن جمله</button>
+<button class="nav" data-page="messages" onclick="App.go('messages')"><i data-lucide="messages-square" style="color:#fb923c"></i> پیام‌ها</button>
+</aside><main id="main"></main></div>
+<nav class="mobilebar"><button class="mobile-nav" data-mobile-page="compose" onclick="App.go('compose')" aria-label="نوشتن"><i data-lucide="square-pen" style="color:#f472b6"></i><span>نوشتن</span></button><button class="mobile-nav active" data-mobile-page="home" onclick="App.go('home')" aria-label="خانه"><i data-lucide="house" style="color:#a78bfa"></i><span>خانه</span></button><button class="mobile-nav" data-mobile-page="messages" onclick="App.go('messages')" aria-label="پیام‌ها"><i data-lucide="messages-square" style="color:#fb923c"></i><span>پیام‌ها</span></button></nav>
+</div>
+<script src="app.js"></script></body></html>

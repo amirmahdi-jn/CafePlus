@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1c">
+  <title>پروفایل | کافه پلاس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+
+    :root{color-scheme:dark;--bg:#100d1c;--surface:#191426;--surface2:#241c35;--border:#342847;--text:#f7f1ff;--muted:#a89bbd;--purple:#a78bfa;--purple2:#7c3aed;--pink:#e32c9b;--gray:#777184;--danger:#f16b79}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;padding:24px;background:radial-gradient(ellipse at 85% 0%,#381b5d33,transparent 35%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}
+    button,input,textarea{font:inherit}button{cursor:pointer}
+    .profile-page{width:min(760px,100%);margin:0 auto}
+    .profile-panel{padding:18px;margin:0 0 16px;background:var(--surface);border:1px solid var(--border);border-radius:20px}
+    .profile-cover{height:clamp(150px,22vw,250px);border-radius:24px;background:linear-gradient(112deg,#6422b9 0%,#a83ce1 52%,#e32c9b 100%);position:relative;margin:0 0 64px;overflow:visible}
+    .profile-avatar,.profile-avatar-fallback{position:absolute;width:clamp(112px,19vw,190px);height:clamp(112px,19vw,190px);right:5.5%;bottom:-27%;border:7px solid var(--bg);border-radius:50%;overflow:hidden;display:grid;place-items:center;box-sizing:border-box;box-shadow:0 8px 26px #09051055;background:linear-gradient(145deg,#a78bfa,#7c3aed);color:#fff;font-size:clamp(42px,7vw,76px);font-weight:800;line-height:1}
+    .profile-avatar img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
+    .profile-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 5px 16px}
+    .profile-identity{min-width:0;flex:1;text-align:right;display:flex;flex-direction:column;align-items:flex-start}
+    .profile-display-name{font-size:18px;font-weight:800;line-height:1.8;overflow-wrap:anywhere}
+    .profile-handle{font-size:11px;color:var(--muted);line-height:1.8;direction:ltr;unicode-bidi:embed}
+    .btn{border:0;border-radius:13px;padding:11px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:800;transition:transform .18s,filter .18s}
+    .btn:active{transform:scale(.97)}.btn svg{width:17px;height:17px}
+    .btn-purple{background:linear-gradient(120deg,#a78bfa,#7c3aed);color:#fff;box-shadow:0 6px 18px #7c3aed35}
+    .btn-gray{background:#393443;color:#eee9f5;border:1px solid #51495e}
+    .btn-danger{background:#49232e;color:#ffb5bd;border:1px solid #713542}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0}
+    .stat{min-width:0;background:var(--surface2);border:1px solid var(--border);border-radius:14px;text-align:center;padding:13px 5px}
+    .stat strong{font-size:18px;display:block;font-weight:900;color:#fff}.stat span{font-size:10px;color:var(--muted);display:block;margin-top:5px}
+    .section-title{font-size:14px;font-weight:800;margin:0 2px 12px}.empty{background:var(--surface);border:1px solid var(--border);border-radius:18px;text-align:center;padding:30px 14px;color:var(--muted);font-size:12px;line-height:2}
+    /* صفحه ویرایش */
+    .edit-page{width:min(680px,100%);margin:0 auto;display:none;animation:appear .24s ease}
+    .edit-page.active{display:block}.profile-page.hidden{display:none}
+    @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .edit-header{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:4px 2px}
+    .back-btn{width:42px;height:42px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:#fff;display:grid;place-items:center}
+    .back-btn svg{width:19px;height:19px}.edit-heading{font-size:19px;font-weight:900;margin:0}.edit-subtitle{font-size:11px;color:var(--muted);margin:3px 0 0}
+    .edit-card{background:linear-gradient(160deg,#1d172b,#171221);border:1px solid #3b2b50;border-radius:22px;padding:16px;margin-bottom:13px;box-shadow:0 12px 32px #08051035}
+    .cover-upload{height:160px;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(112deg,#6422b9,#a83ce1 52%,#e32c9b);display:grid;place-items:center}
+    .cover-upload img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+    .cover-upload.has-image img{display:block}.cover-upload.has-image .upload-cover-content{background:#100d1ca8}
+    .upload-cover-content{position:relative;z-index:1;text-align:center;padding:12px 18px;border-radius:15px;background:#100d1c55;backdrop-filter:blur(5px)}
+    .upload-cover-content svg{width:25px;height:25px;margin-bottom:5px}.upload-cover-content b{display:block;font-size:12px}.upload-cover-content small{display:block;color:#eee1ff;font-size:10px;margin-top:3px}
+    .cover-tools{display:flex;justify-content:flex-start;gap:8px;margin-top:10px}
+    .mini-btn{border:1px solid var(--border);background:#292039;color:#e8dcff;border-radius:10px;padding:8px 11px;font-size:10px;display:inline-flex;align-items:center;gap:6px}.mini-btn svg{width:14px;height:14px}
+    .avatar-upload-wrap{display:flex;align-items:center;gap:15px;margin-top:17px;padding:0 4px 2px}
+    .avatar-upload{width:86px;height:86px;flex:none;border-radius:50%;border:4px solid #302342;background:linear-gradient(145deg,#a78bfa,#7c3aed);display:grid;place-items:center;position:relative;overflow:hidden;color:white;font-size:31px;font-weight:900}
+    .avatar-upload img{width:100%;height:100%;object-fit:cover;display:none}.avatar-upload.has-image img{display:block}.avatar-upload.has-image .avatar-letter{display:none}
+    .avatar-camera{position:absolute;bottom:0;left:0;width:28px;height:28px;border:2px solid var(--surface);border-radius:50%;background:#8b5cf6;color:#fff;display:grid;place-items:center}.avatar-camera svg{width:14px;height:14px}
+    .avatar-copy b{font-size:12px;display:block}.avatar-copy small{font-size:10px;color:var(--muted);display:block;margin-top:4px;line-height:1.8}
+    .fields-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field{min-width:0}.field.full{grid-column:1/-1}.field label{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:#e9ddf7;margin:0 2px 7px}.field label svg{width:15px;height:15px;color:#b69aff}
+    .field input,.field textarea{width:100%;border:1px solid #40334f;border-radius:13px;background:#130f1e;color:#fff;padding:12px 13px;outline:none;font-size:12px;transition:border-color .18s,box-shadow .18s}
+    .field input:focus,.field textarea:focus{border-color:#9b78ee;box-shadow:0 0 0 3px #8b5cf622}.field input::placeholder,.field textarea::placeholder{color:#756985}.field textarea{min-height:82px;resize:vertical;line-height:1.9}
+    .input-with-action{position:relative}.input-with-action input{padding-left:42px}.input-action{position:absolute;left:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#a99bbd;padding:5px;display:grid;place-items:center}.input-action svg{width:17px;height:17px}
+    .field-note{font-size:9px;color:#9e90b0;margin:6px 3px 0;line-height:1.8}
+    .section-label{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:900;margin:0 0 13px}.section-label svg{width:18px;height:18px;color:#b69aff}
+    .setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#211a30;border:1px solid #382b49;border-radius:14px;padding:12px;margin-top:9px}
+    .setting-info{display:flex;align-items:center;gap:10px;min-width:0}.setting-icon{width:37px;height:37px;border-radius:12px;background:#38284f;color:#c5aaff;display:grid;place-items:center;flex:none}.setting-icon svg{width:18px;height:18px}.setting-info b{font-size:11px;display:block}.setting-info small{font-size:9px;color:var(--muted);display:block;margin-top:3px}
+    .setting-arrow{width:16px;height:16px;color:#91829f;flex:none}
+    .edit-actions{position:sticky;bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;margin:14px -2px 0;border:1px solid #3b2b50;border-radius:17px;background:#171221ed;backdrop-filter:blur(12px);box-shadow:0 8px 28px #08051070}
+    .edit-actions .btn{min-height:47px;font-size:13px}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#2b2239;border:1px solid #514064;color:#fff;padding:10px 16px;border-radius:12px;font-size:11px;opacity:0;pointer-events:none;transition:.2s;z-index:20;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+    input[type=file]{display:none}
+    @media(max-width:600px){body{padding:12px}.profile-panel{padding:12px}.profile-cover{border-radius:19px;margin-bottom:55px}.profile-avatar,.profile-avatar-fallback{border-width:5px;right:5%;bottom:-31%}.profile-topline{padding-bottom:13px}.profile-display-name{font-size:16px}.edit-card{padding:13px}.cover-upload{height:145px}.fields-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.edit-header{margin-bottom:12px}.edit-actions{bottom:7px}}
+  
+</style>
+</head>
+<body>
+  <main class="profile-page" id="profilePage">
+    <section class="profile-panel" aria-label="اطلاعات پروفایل">
+      <div class="profile-cover" id="profileCover">
+        <div class="profile-avatar-fallback" id="profileAvatar">ن</div>
+      </div>
+      <div class="profile-topline">
+        <div class="profile-identity"><b class="profile-display-name" id="displayName">نام نمایشی</b><span class="profile-handle" id="username">@username</span></div>
+        <button class="btn btn-purple" id="openEdit" type="button"><i data-lucide="user-round-pen"></i> ویرایش</button>
+      </div>
+      <div class="stats" aria-label="آمار پروفایل">
+        <div class="stat"><strong id="postsCount">۰</strong><span>پست‌ها</span></div>
+        <div class="stat"><strong id="followersCount">۰</strong><span>دنبال‌کننده</span></div>
+        <div class="stat"><strong id="followingCount">۰</strong><span>دنبال‌شونده</span></div>
+      </div>
+    </section>
+    <h2 class="section-title">پست‌های من</h2><div class="empty">هنوز هیچ جمله‌ای ننوشتی.</div>
+  </main>
+
+  <main class="edit-page" id="editPage">
+    <header class="edit-header">
+      <button class="back-btn" id="backBtn" aria-label="بازگشت"><i data-lucide="arrow-right"></i></button>
+      <div><h1 class="edit-heading">ویرایش پروفایل</h1><p class="edit-subtitle">اطلاعات و ظاهر حساب خودت رو مدیریت کن</p></div>
+    </header>
+
+    <section class="edit-card" aria-label="تصاویر پروفایل">
+      <div class="cover-upload" id="coverPreview">
+        <img id="coverImage" alt="پیش‌نمایش تصویر کاور">
+        <div class="upload-cover-content"><i data-lucide="image-plus"></i><b>تغییر عکس پس‌زمینه</b><small>یک تصویر افقی و باکیفیت انتخاب کن</small></div>
+      </div>
+      <div class="cover-tools"><button class="mini-btn" id="chooseCover"><i data-lucide="upload"></i> انتخاب تصویر کاور</button><button class="mini-btn" id="removeCover"><i data-lucide="trash-2"></i> حذف تصویر</button></div>
+      <input type="file" id="coverInput" accept="image/*">
+      <div class="avatar-upload-wrap">
+        <div class="avatar-upload" id="avatarPreview"><span class="avatar-letter" id="avatarLetter">ن</span><img id="avatarImage" alt="پیش‌نمایش تصویر پروفایل"><button class="avatar-camera" id="chooseAvatar" type="button" aria-label="تغییر تصویر پروفایل"><i data-lucide="camera"></i></button></div>
+        <div class="avatar-copy"><b>عکس پروفایل</b><small>تصویر پروفایل همیشه دایره‌ای نمایش داده می‌شود.</small></div>
+      </div>
+      <input type="file" id="avatarInput" accept="image/*">
+    </section>
+
+    <section class="edit-card">
+      <h2 class="section-label"><i data-lucide="user-round"></i> اطلاعات شخصی</h2>
+      <div class="fields-grid">
+        <div class="field"><label for="displayNameInput"><i data-lucide="badge-check"></i> نام نمایشی</label><input id="displayNameInput" placeholder="نام نمایشی خودت" maxlength="60"></div>
+        <div class="field"><label for="usernameInput"><i data-lucide="at-sign"></i> نام کاربری</label><input id="usernameInput" placeholder="username" dir="ltr" maxlength="30"></div>
+        <div class="field full"><label for="bioInput"><i data-lucide="align-right"></i> بیوگرافی</label><textarea id="bioInput" placeholder="چند خط درباره خودت بنویس..." maxlength="250"></textarea></div>
+      </div>
+    </section>
+
+    <section class="edit-card">
+      <h2 class="section-label"><i data-lucide="shield-check"></i> اطلاعات تماس و امنیت</h2>
+      <div class="fields-grid">
+        <div class="field full"><label for="phoneInput"><i data-lucide="phone"></i> شماره تلفن</label><input id="phoneInput" type="tel" inputmode="tel" placeholder="شماره تلفن ثبت‌شده" dir="ltr"><p class="field-note">شماره تلفن فقط برای نمایش اطلاعات حساب است.</p></div>
+        <div class="field full"><label for="passwordInput"><i data-lucide="lock-keyhole"></i> رمز عبور</label><div class="input-with-action"><input id="passwordInput" type="password" value="••••••••••" readonly dir="ltr" aria-label="رمز عبور به صورت مخفی"><button class="input-action" id="togglePassword" type="button" aria-label="نمایش یا مخفی کردن رمز"><i data-lucide="eye"></i></button></div><p class="field-note">رمز عبور فعلی به دلیل امنیتی قابل بازیابی یا نمایش نیست؛ این قسمت فقط به‌صورت مخفی نشان داده می‌شود.</p></div>
+      </div>
+    </section>
+
+    <section class="edit-card">
+      <h2 class="section-label"><i data-lucide="sliders-horizontal"></i> مدیریت حساب</h2>
+      <button class="setting-row" id="blockedUsers" type="button" style="width:100%;text-align:right;color:inherit;font-family:inherit">
+        <span class="setting-info"><span class="setting-icon"><i data-lucide="user-round-x"></i></span><span><b>افراد بلاک‌شده</b><small>مشاهده و مدیریت کاربران مسدودشده</small></span></span><i class="setting-arrow" data-lucide="chevron-left"></i>
+      </button>
+      <button class="setting-row" id="logoutBtn" type="button" style="width:100%;text-align:right;color:inherit;font-family:inherit">
+        <span class="setting-info"><span class="setting-icon" style="background:#49232e;color:#ff9eaa"><i data-lucide="log-out"></i></span><span><b>خروج از حساب</b><small>خروج از حساب کاربری در این دستگاه</small></span></span><i class="setting-arrow" data-lucide="chevron-left"></i>
+      </button>
+    </section>
+
+    <div class="edit-actions"><button class="btn btn-gray" id="cancelBtn" type="button"><i data-lucide="x"></i> انصراف</button><button class="btn btn-purple" id="saveBtn" type="button"><i data-lucide="check"></i> ثبت تغییرات</button></div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const profileData={displayName:'نام نمایشی',username:'username',bio:'',phone:'',avatarUrl:'',coverUrl:'',postsCount:0,followersCount:0,followingCount:0};
+    const $=id=>document.getElementById(id);
+    const displayName=String(profileData.displayName||'').trim()||'بدون نام';
+    $('displayName').textContent=displayName;$('username').textContent='@'+String(profileData.username||'');
+    $('postsCount').textContent=Number(profileData.postsCount||0).toLocaleString('fa-IR');$('followersCount').textContent=Number(profileData.followersCount||0).toLocaleString('fa-IR');$('followingCount').textContent=Number(profileData.followingCount||0).toLocaleString('fa-IR');
+    $('profileAvatar').textContent=Array.from(displayName)[0]||'؟';$('avatarLetter').textContent=Array.from(displayName)[0]||'؟';
+    const toast=message=>{ $('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2400); };
+    function openEditor(){ $('profilePage').classList.add('hidden');$('editPage').classList.add('active');$('displayNameInput').value=profileData.displayName;$('usernameInput').value=profileData.username;$('bioInput').value=profileData.bio;$('phoneInput').value=profileData.phone;window.scrollTo({top:0,behavior:'smooth'}); }
+    function closeEditor(){ $('editPage').classList.remove('active');$('profilePage').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'}); }
+    $('openEdit').addEventListener('click',openEditor);$('backBtn').addEventListener('click',closeEditor);$('cancelBtn').addEventListener('click',closeEditor);
+    function previewFile(input,img,wrapper){const file=input.files&&input.files[0];if(!file)return;if(!file.type.startsWith('image/')){toast('لطفاً یک فایل تصویری انتخاب کن.');input.value='';return;}const reader=new FileReader();reader.onload=()=>{img.src=reader.result;wrapper.classList.add('has-image');};reader.readAsDataURL(file);}
+    $('chooseCover').addEventListener('click',()=>$('coverInput').click());$('chooseAvatar').addEventListener('click',e=>{e.stopPropagation();$('avatarInput').click();});
+    $('coverInput').addEventListener('change',()=>previewFile($('coverInput'),$('coverImage'),$('coverPreview')));$('avatarInput').addEventListener('change',()=>previewFile($('avatarInput'),$('avatarImage'),$('avatarPreview')));
+    $('removeCover').addEventListener('click',()=>{$('coverImage').removeAttribute('src');$('coverPreview').classList.remove('has-image');$('coverInput').value='';});
+    $('togglePassword').addEventListener('click',()=>{const field=$('passwordInput');field.type=field.type==='password'?'text':'password';$('togglePassword').innerHTML=field.type==='password'?'<i data-lucide="eye"></i>':'<i data-lucide="eye-off"></i>';lucide.createIcons();});
+    $('blockedUsers').addEventListener('click',()=>toast('فهرست افراد بلاک‌شده به اطلاعات حساب متصل نشده است.'));
+    $('logoutBtn').addEventListener('click',()=>toast('عملیات خروج باید به سیستم ورود برنامه متصل شود.'));
+    $('saveBtn').addEventListener('click',()=>{
+      profileData.displayName=$('displayNameInput').value.trim()||'بدون نام';profileData.username=$('usernameInput').value.trim();profileData.bio=$('bioInput').value.trim();profileData.phone=$('phoneInput').value.trim();
+      $('displayName').textContent=profileData.displayName;$('username').textContent='@'+profileData.username;$('profileAvatar').textContent=Array.from(profileData.displayName)[0]||'؟';
+      toast('تغییرات این پیش‌نمایش اعمال شد. برای ذخیره دائمی باید به API حساب متصل شود.');closeEditor();
+    });
+    if(window.lucide)lucide.createIcons();
+  
+</script>
+</body>
+</html>
